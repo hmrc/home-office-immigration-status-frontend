@@ -16,12 +16,11 @@
 
 package controllers.actions
 
-import config.AppConfig
 import controllers.ControllerSpec
 import controllers.Execution.trampoline
-import models.IsShutteredFlag
+import models.ServiceAvailableFlag
 import org.mockito.ArgumentMatchers.any
-import org.mockito.Mockito.{mock, reset, when}
+import org.mockito.Mockito.{reset, when}
 import play.api.Application
 import play.api.i18n.Messages
 import play.api.inject.bind
@@ -38,8 +37,6 @@ import views.html.ShutteringPage
 import scala.concurrent.Future
 
 class ShutterActionSpec extends ControllerSpec {
-
-  implicit val mockAppConfig: AppConfig = mock(classOf[AppConfig])
 
   override implicit lazy val app: Application = new GuiceApplicationBuilder()
     .overrides(
@@ -63,13 +60,13 @@ class ShutterActionSpec extends ControllerSpec {
   "applyFiltering" must {
 
     "don't filter where shuttered is false" in {
-      when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(IsShutteredFlag, false)))
+      when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(ServiceAvailableFlag, true)))
       val fut = shutterAction.invokeBlock(request, block)
       contentAsString(fut) mustEqual "Invoked"
     }
 
     "filter to the shutter page where shuttered is true" in {
-      when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(IsShutteredFlag, true)))
+      when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(ServiceAvailableFlag, false)))
       val fut = shutterAction.invokeBlock(request, block)
       contentAsString(fut) mustEqual shutteringPage().toString
     }

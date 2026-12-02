@@ -30,7 +30,7 @@ import uk.gov.hmrc.mongoFeatureToggles.model.FeatureFlag
 import uk.gov.hmrc.mongoFeatureToggles.services.FeatureFlagService
 import uk.gov.hmrc.play.audit.http.connector.AuditConnector
 import views.html.*
-import models.IsShutteredFlag
+import models.ServiceAvailableFlag
 
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
@@ -144,7 +144,7 @@ class ErrorHandlerSpec extends ControllerSpec {
     ".onClientError" when {
       "service is shuttered" must {
         "return ShutteringPage with 503 SERVICE_UNAVAILABLE" in {
-          when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(IsShutteredFlag, true)))
+          when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(ServiceAvailableFlag, false)))
 
           val result: Future[Result] = sut.onClientError(request, SERVICE_UNAVAILABLE, "test")
 
@@ -156,7 +156,7 @@ class ErrorHandlerSpec extends ControllerSpec {
       "service is unshuttered" must {
         def test(statusCode: Int): Unit =
           s"return $statusCode" in {
-            when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(IsShutteredFlag, false)))
+            when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(ServiceAvailableFlag, true)))
 
             val result: Future[Result] = sut.onClientError(request, statusCode, "test")
 

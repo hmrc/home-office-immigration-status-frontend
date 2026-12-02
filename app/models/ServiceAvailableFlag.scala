@@ -18,6 +18,6 @@ package models
 
 import uk.gov.hmrc.mongoFeatureToggles.model.FeatureFlagName
 
-case object IsShutteredFlag extends FeatureFlagName {
-  override val name: String = "CIS-is-shuttered"
+case object ServiceAvailableFlag extends FeatureFlagName {
+  override val name: String = "Is-service-available"
 }

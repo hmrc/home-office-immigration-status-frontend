@@ -23,7 +23,7 @@ import support.ISpec
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import uk.gov.hmrc.mongoFeatureToggles.model.FeatureFlag
-import models.IsShutteredFlag
+import models.ServiceAvailableFlag
 import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.Implicits.global
 
@@ -32,7 +32,7 @@ class RootISpec extends ISpec {
   "GET /check-immigration-status/" must {
     "show the lookup page" in {
       givenAuthorisedForStride("TBC", "StrideUserId")
-      when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(IsShutteredFlag, false)))
+      when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(ServiceAvailableFlag, true)))
 
       val result: WSResponse = await(requestWithSession("/", "session-root").get())
 

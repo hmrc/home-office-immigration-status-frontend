@@ -17,7 +17,7 @@
 package controllers.actions
 
 import com.google.inject.{ImplementedBy, Inject}
-import models.IsShutteredFlag
+import models.ServiceAvailableFlag
 import play.api.mvc.*
 import play.api.i18n.{I18nSupport, MessagesApi}
 import play.api.mvc.Results.*
@@ -36,12 +36,12 @@ class ShutterActionImpl @Inject() (
 
   def filter[A](implicit request: Request[A]): Future[Option[Result]] =
     for {
-      isShuttered <- featureFlagService.get(IsShutteredFlag).map(_.isEnabled)
+      isAvailable <- featureFlagService.get(ServiceAvailableFlag).map(_.isEnabled)
     } yield
-      if (isShuttered) {
-        Some(ServiceUnavailable(shutteringPage()))
-      } else {
+      if (isAvailable) {
         None
+      } else {
+        Some(ServiceUnavailable(shutteringPage()))
       }
 }
 

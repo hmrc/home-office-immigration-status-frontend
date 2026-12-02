@@ -19,7 +19,7 @@ package errors
 import com.google.inject.name.Named
 import config.AppConfig
 import controllers.actions.AuthRedirects
-import models.IsShutteredFlag
+import models.ServiceAvailableFlag
 import play.api.http.Status.{BAD_REQUEST, NOT_FOUND}
 import play.api.i18n.MessagesApi
 import play.api.mvc.Results.*
@@ -58,13 +58,12 @@ class ErrorHandler @Inject() (
 
   override def onClientError(request: RequestHeader, statusCode: Int, message: String): Future[Result] = {
     auditClientError(request, statusCode, message)
-    featureFlagService.get(IsShutteredFlag).flatMap { toggle =>
+    featureFlagService.get(ServiceAvailableFlag).flatMap { toggle =>
       if (toggle.isEnabled) {
-        given Request[String] = Request(request, "")
-
-        Future.successful(ServiceUnavailable(shutteringPage()))
-      } else {
         super.onClientError(request, statusCode, message)
+      } else {
+        given Request[String] = Request(request, "")
+        Future.successful(ServiceUnavailable(shutteringPage()))
       }
     }
   }

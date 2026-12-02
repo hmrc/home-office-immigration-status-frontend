@@ -16,7 +16,7 @@
 
 package endpoints
 
-import models.IsShutteredFlag
+import models.ServiceAvailableFlag
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import play.api.http.Status.SERVICE_UNAVAILABLE
@@ -47,7 +47,7 @@ class ShutteredISpec extends ISpec {
     ).foreach { case (path, request) =>
       s"path is $path and method is ${request.getClass.getName} and app is shuttered" must {
         "return the shutter page" in {
-          when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(IsShutteredFlag, true)))
+          when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(ServiceAvailableFlag, false)))
           val result: WSResponse = await(request(path))
 
           result.status mustBe SERVICE_UNAVAILABLE

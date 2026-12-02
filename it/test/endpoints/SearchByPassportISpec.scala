@@ -27,7 +27,7 @@ import support.ISpec
 import org.mockito.ArgumentMatchers.any
 import org.mockito.Mockito.when
 import uk.gov.hmrc.mongoFeatureToggles.model.FeatureFlag
-import models.IsShutteredFlag
+import models.ServiceAvailableFlag
 import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.Implicits.global
 
@@ -42,7 +42,7 @@ class SearchByPassportISpec extends ISpec with HomeOfficeImmigrationStatusStubs 
   "GET /check-immigration-status/search-by-passport" must {
     "show the lookup page and have nothing stored in Mongo" in {
       givenAuthorisedForStride("TBC", "StrideUserId")
-      when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(IsShutteredFlag, false)))
+      when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(ServiceAvailableFlag, true)))
 
       val result = await(requestWithSession("/search-by-passport", "session-searchByPassportGet").get())
 
@@ -59,7 +59,7 @@ class SearchByPassportISpec extends ISpec with HomeOfficeImmigrationStatusStubs 
     "redirect to the result page and store ID in Mongo" in {
       givenCheckByMrzSucceeds()
       givenAuthorisedForStride("TBC", "StrideUserId")
-      when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(IsShutteredFlag, false)))
+      when(mockFeatureFlagService.get(any())).thenReturn(Future(FeatureFlag(ServiceAvailableFlag, true)))
 
       val payload = Map(
         "dateOfBirth.year"  -> "2001",
