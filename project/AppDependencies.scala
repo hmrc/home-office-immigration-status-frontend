@@ -5,7 +5,7 @@ object AppDependencies {
   private val featureToggleVersion = "3.1.0"
 
   private val compile: Seq[ModuleID] = Seq(
-    "uk.gov.hmrc" %% "play-frontend-hmrc-play-30"           % "13.16.0",
+    "uk.gov.hmrc" %% "play-frontend-hmrc-play-30"           % "13.19.0",
     "uk.gov.hmrc" %% "domain-play-30"                       % "13.0.0",
     "uk.gov.hmrc" %% "mongo-feature-toggles-client-play-30" % featureToggleVersion,
     "uk.gov.hmrc" %% "crypto-json-play-30"                  % "8.4.0"
