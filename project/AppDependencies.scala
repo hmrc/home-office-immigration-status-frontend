@@ -2,7 +2,7 @@ import sbt.*
 
 object AppDependencies {
 
-  private val featureToggleVersion = "3.1.0"
+  private val featureToggleVersion = "3.2.0"
 
   private val compile: Seq[ModuleID] = Seq(
     "uk.gov.hmrc" %% "play-frontend-hmrc-play-30"           % "13.19.0",
